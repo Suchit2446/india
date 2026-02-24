@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>AI Workout Generator</h2>
+
+<form method="POST">
+    <input name="age" class="form-control mb-3" placeholder="Age">
+    <input name="weight" class="form-control mb-3" placeholder="Weight (kg)">
+    <input name="height" class="form-control mb-3" placeholder="Height (cm)">
+    
+    <select name="goal" class="form-control mb-3">
+        <option value="weight_loss">Weight Loss</option>
+        <option value="muscle_gain">Muscle Gain</option>
+        <option value="maintenance">Maintenance</option>
+    </select>
+
+    <button class="btn btn-danger">Generate Plan</button>
+</form>
+
+{% if result %}
+<hr>
+<h4>BMI: {{ result.bmi }}</h4>
+<h4>Calories: {{ result.calories }}</h4>
+<h4>Plan: {{ result.plan }}</h4>
+{% endif %}
+
+{% endblock %}
